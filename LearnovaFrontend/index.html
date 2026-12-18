@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Learnova - Student Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+    <h1>Learnova</h1>
+    <p>Smart Student Management System</p>
+
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#addStudent">Add Student</a>
+        <a href="#students">Students</a>
+    </nav>
+</header>
+
+    <main>
+
+        <!-- Dashboard -->
+        <section class="container">
+
+            <h2>Admin Dashboard</h2>
+
+            <div class="dashboard">
+
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <p id="totalStudents">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Departments</h3>
+                    <p id="totalDepartments">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>First Year</h3>
+                    <p id="firstYear">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Second Year</h3>
+                    <p id="secondYear">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Third Year</h3>
+                    <p id="thirdYear">0</p>
+                </div>
+
+            </div>
+
+            <h3>Department-wise Students</h3>
+
+            <div id="departmentStats"></div>
+
+            <div class="chart-container">
+                <h3>Department-wise Student Analytics</h3>
+                <canvas id="departmentChart"></canvas>
+            </div>
+
+        </section>
+
+        <!-- Add Student -->
+        <section class="container">
+
+            <h2>Add New Student</h2>
+
+            <form id="studentForm">
+
+                <input type="text" id="fullName"
+                    placeholder="Student Name" required>
+
+                <input type="email" id="email"
+                    placeholder="Email Address" required>
+
+                <input type="text" id="department"
+                    placeholder="Department" required>
+
+                <input type="number" id="yearOfStudy"
+                    placeholder="Year of Study"
+                    min="1" max="3" required>
+
+                <button type="submit">Add Student</button>
+
+            </form>
+
+        </section>
+
+        <!-- Student Details -->
+        <section class="container">
+
+            <h2>Student Details</h2>
+
+            <input type="text" id="searchInput"
+                placeholder="Search by ID, Name, Email or Department...">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Year</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTable"></tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+    <!-- Load JavaScript only once, at the bottom -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

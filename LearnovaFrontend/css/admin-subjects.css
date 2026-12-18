@@ -1,0 +1,119 @@
+
+/* General Page */
+body {
+    margin: 0;
+    background: #f4f5fb;
+    font-family: Arial, sans-serif;
+}
+
+/* Sidebar - Same as Admin Dashboard */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #312e81;
+    color: white;
+    padding: 25px 15px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    color: white;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 13px;
+    margin-bottom: 8px;
+    border-radius: 7px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #6366f1;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 250px;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/* Page Header */
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    font-weight: bold;
+    color: #312e81;
+}
+
+/* Summary Card */
+.summary-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.summary-card i {
+    font-size: 30px;
+    color: #6366f1;
+}
+
+.summary-card h3 {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.card-header {
+    background: white;
+    color: #312e81;
+    font-weight: bold;
+    padding: 16px 20px;
+}
+
+/* Buttons */
+.btn-primary {
+    background: #4338ca;
+    border-color: #4338ca;
+}
+
+.btn-primary:hover {
+    background: #312e81;
+    border-color: #312e81;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+}

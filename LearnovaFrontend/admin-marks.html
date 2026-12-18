@@ -1,0 +1,204 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learnova - Marks & Grades</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin-marks.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h3><i class="bi bi-mortarboard-fill"></i> Learnova</h3>
+    <p class="sidebar-label">ADMIN MENU</p>
+
+        <a href="admin-dashboard.html">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+
+        <a href="admin-students.html">
+            <i class="bi bi-people"></i> Students
+        </a>
+
+        <a href="admin-attendance.html">
+            <i class="bi bi-calendar-check"></i> Attendance
+        </a>
+
+        <a href="admin-subjects.html">
+            <i class="bi bi-book"></i> Subjects
+        </a>
+
+        <a href="admin-marks.html" class="active">
+            <i class="bi bi-award"></i> Marks
+        </a>
+
+        <a href="admin-materials.html">
+            <i class="bi bi-folder2-open"></i> Study Materials
+        </a>
+
+        <a href="admin-assignments.html">
+            <i class="bi bi-journal-check"></i> Assignments
+        </a>
+
+        <a href="admin-notifications.html">
+            <i class="bi bi-bell"></i> Notifications
+        </a>
+
+        <a href="admin-reports.html">
+            <i class="bi bi-file-earmark-bar-graph"></i> Reports
+        </a>
+
+        <a href="login.html">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </div>
+
+<main class="main-content">
+
+    <div class="topbar">
+        <div>
+            <h2>Marks & Grades</h2>
+            <p>Manage examination marks and student performance.</p>
+        </div>
+        <div class="admin-label">
+            <i class="bi bi-person-circle"></i> Administrator
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <section class="stats-row">
+        <div class="stat-card">
+            <div class="stat-icon total-icon"><i class="bi bi-clipboard-data"></i></div>
+            <div>
+                <h3 id="totalRecords">0</h3>
+                <p>Total Records</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon average-icon"><i class="bi bi-graph-up"></i></div>
+            <div>
+                <h3 id="averagePercentage">0%</h3>
+                <p>Average Percentage</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon highest-icon"><i class="bi bi-trophy"></i></div>
+            <div>
+                <h3 id="highestPercentage">0%</h3>
+                <p>Highest Percentage</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marks Form -->
+    <section class="content-card">
+        <h4 id="formHeading">Add Student Marks</h4>
+
+        <form id="marksForm">
+            <input type="hidden" id="marksId">
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="studentId">Student</label>
+                    <select id="studentId" class="form-select" required>
+                        <option value="">Select Student</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="subjectId">Subject</label>
+                    <select id="subjectId" class="form-select" required>
+                        <option value="">Select Subject</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="examName">Exam Name</label>
+                    <input type="text" id="examName" class="form-control"
+                           placeholder="Example: Internal Assessment 1" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="examDate">Exam Date</label>
+                    <input type="date" id="examDate" class="form-control">
+                </div>
+
+                <div class="col-md-6">
+                    <label for="totalMarks">Total Marks</label>
+                    <input type="number" id="totalMarks" class="form-control"
+                           min="1" step="0.01" placeholder="Enter total marks" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="obtainedMarks">Obtained Marks</label>
+                    <input type="number" id="obtainedMarks" class="form-control"
+                           min="0" step="0.01" placeholder="Enter obtained marks" required>
+                </div>
+            </div>
+
+            <div class="percentage-preview">
+                Calculated Percentage: <strong id="percentagePreview">0%</strong>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-save" id="saveButton">
+                    <i class="bi bi-check-circle"></i> Save Marks
+                </button>
+                <button type="button" class="btn-cancel" id="cancelButton" hidden>
+                    Cancel Edit
+                </button>
+            </div>
+        </form>
+
+        <div id="message" class="mt-3"></div>
+    </section>
+
+    <!-- Marks Table -->
+    <section class="content-card">
+        <div class="table-heading">
+            <div>
+                <h4>Student Marks Records</h4>
+                <p>View and manage examination results.</p>
+            </div>
+
+            <input type="text" id="searchInput" class="form-control search-box"
+                   placeholder="Search student or subject...">
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student</th>
+                        <th>Subject</th>
+                        <th>Exam</th>
+                        <th>Date</th>
+                        <th>Obtained</th>
+                        <th>Total</th>
+                        <th>Percentage</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="marksTable">
+                    <tr>
+                        <td colspan="9" class="text-center">Loading marks...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script src="js/admin-marks.js"></script>
+</body>
+</html>
+```

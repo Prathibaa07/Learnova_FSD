@@ -1,0 +1,20 @@
+# Java build files
+LearnovaBackend/target/
+
+# IDE files
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+
+# Logs
+*.log
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Uploaded documents
+uploads/

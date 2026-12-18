@@ -1,0 +1,198 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | Learnova Admin</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin-notifications.css">
+    <link rel="stylesheet" href="css/admin-sidebar.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h3><i class="bi bi-mortarboard-fill"></i> Learnova</h3>
+    <p class="sidebar-label">ADMIN MENU</p>
+
+        <a href="admin-dashboard.html">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+
+        <a href="admin-students.html">
+            <i class="bi bi-people"></i> Students
+        </a>
+
+        <a href="admin-attendance.html">
+            <i class="bi bi-calendar-check"></i> Attendance
+        </a>
+
+        <a href="admin-subjects.html">
+            <i class="bi bi-book"></i> Subjects
+        </a>
+
+        <a href="admin-marks.html">
+            <i class="bi bi-award"></i> Marks
+        </a>
+
+        <a href="admin-materials.html">
+            <i class="bi bi-folder2-open"></i> Study Materials
+        </a>
+
+        <a href="admin-assignments.html">
+            <i class="bi bi-journal-check"></i> Assignments
+        </a>
+
+        <a href="admin-notifications.html" class="active">
+            <i class="bi bi-bell"></i> Notifications
+        </a>
+
+        <a href="admin-reports.html">
+            <i class="bi bi-file-earmark-bar-graph"></i> Reports
+        </a>
+
+        <a href="login.html">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </div>
+
+<main class="main-content">
+
+    <div class="topbar">
+        <div>
+            <h2>Notifications</h2>
+            <p>Send announcements and manage student notifications.</p>
+        </div>
+        <div class="admin-profile">
+            <i class="bi bi-person-circle"></i>
+            <span>Administrator</span>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon purple"><i class="bi bi-bell"></i></div>
+            <div>
+                <p>Total Notifications</p>
+                <h3 id="totalNotifications">0</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange"><i class="bi bi-envelope"></i></div>
+            <div>
+                <p>Unread</p>
+                <h3 id="unreadNotifications">0</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green"><i class="bi bi-envelope-open"></i></div>
+            <div>
+                <p>Read</p>
+                <h3 id="readNotifications">0</h3>
+            </div>
+        </div>
+    </div>
+
+    <section class="content-card">
+        <div class="section-heading">
+            <div>
+                <h4><i class="bi bi-send"></i> Create Notification</h4>
+                <p>Send a notification to an individual student or all students.</p>
+            </div>
+        </div>
+
+        <div id="messageBox"></div>
+
+        <form id="notificationForm">
+            <input type="hidden" id="notificationId">
+
+            <div class="mb-3">
+                <label for="title" class="form-label">Notification Title</label>
+                <input type="text" id="title" class="form-control"
+                       placeholder="Enter notification title" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="message" class="form-label">Message</label>
+                <textarea id="message" class="form-control" rows="4"
+                          placeholder="Enter notification message" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="targetType" class="form-label">Send To</label>
+                <select id="targetType" class="form-select" required>
+                    <option value="ALL">All Students</option>
+                    <option value="SINGLE">Individual Student</option>
+                </select>
+            </div>
+
+            <div class="mb-3" id="studentField" style="display:none;">
+                <label for="studentId" class="form-label">Select Student</label>
+                <select id="studentId" class="form-select">
+                    <option value="">Select Student</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <i class="bi bi-send"></i> Send Notification
+                </button>
+                <button type="button" class="btn btn-secondary" id="cancelEditBtn"
+                        style="display:none;">
+                    Cancel Edit
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <section class="content-card">
+        <div class="section-heading">
+            <div>
+                <h4><i class="bi bi-clock-history"></i> Notification History</h4>
+                <p>View and manage previously created notifications.</p>
+            </div>
+        </div>
+
+        <div class="table-tools">
+            <input type="text" id="searchNotification"
+                   class="form-control" placeholder="Search notifications...">
+
+            <select id="statusFilter" class="form-select">
+                <option value="ALL">All Status</option>
+                <option value="READ">Read</option>
+                <option value="UNREAD">Unread</option>
+            </select>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Message</th>
+                        <th>Recipient</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="notificationTableBody">
+                    <tr>
+                        <td colspan="7" class="text-center">Loading notifications...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script src="js/admin-notifications.js"></script>
+</body>
+</html>
+```
