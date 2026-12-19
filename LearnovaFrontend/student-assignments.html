@@ -252,7 +252,7 @@
 async function loadStudentName() {
     try {
         const response = await fetch(
-            "https://learnova-backend-yx0a.onrender.com/api/student/dashboard",
+            "http://localhost:8080/api/student/dashboard",
             {
                 headers: {
                     Authorization: "Bearer " + sessionStorage.getItem("token")

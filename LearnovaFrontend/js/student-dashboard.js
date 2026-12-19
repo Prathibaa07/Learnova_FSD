@@ -1,5 +1,5 @@
 
-const API_URL = "https://learnova-backend-yx0a.onrender.com/api";
+const API_URL = "http://localhost:8080/api";
 
 let studentMarksChart = null;
 let studentProfile = null;

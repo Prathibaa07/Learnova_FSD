@@ -161,7 +161,7 @@
         async function loadNotificationBadge() {
             try {
                 const response = await fetch(
-                    "https://learnova-backend-yx0a.onrender.com/api/student/notifications",
+                    "http://localhost:8080/api/student/notifications",
                     {
                         headers: {
                             Authorization: "Bearer " + sessionStorage.getItem("token")
