@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -13,20 +13,20 @@
 <body>
 
     <header>
-    <h1>Learnova</h1>
-    <p>Smart Student Management System</p>
+        <h1>Learnova</h1>
+        <p>Smart Student Management System</p>
 
-    <nav>
-        <a href="#dashboard">Dashboard</a>
-        <a href="#addStudent">Add Student</a>
-        <a href="#students">Students</a>
-    </nav>
-</header>
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#addStudent">Add Student</a>
+            <a href="#students">Students</a>
+        </nav>
+    </header>
 
     <main>
 
         <!-- Dashboard -->
-        <section class="container">
+        <section class="container" id="dashboard">
 
             <h2>Admin Dashboard</h2>
 
@@ -71,7 +71,7 @@
         </section>
 
         <!-- Add Student -->
-        <section class="container">
+        <section class="container" id="addStudent">
 
             <h2>Add New Student</h2>
 
@@ -97,7 +97,7 @@
         </section>
 
         <!-- Student Details -->
-        <section class="container">
+        <section class="container" id="students">
 
             <h2>Student Details</h2>
 
@@ -127,6 +127,7 @@
 
     <!-- Load JavaScript only once, at the bottom -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/config.js"></script>
     <script src="js/script.js"></script>
 
 </body>

@@ -70,7 +70,10 @@ public class SecurityConfig {
 
         configuration.setAllowedOriginPatterns(List.of(
             "http://localhost:*",
-            "http://127.0.0.1:*"
+            "http://127.0.0.1:*",
+            "https://*.onrender.com",
+            "https://*.netlify.app",
+            "https://*.vercel.app"
         ));
 
         configuration.setAllowedMethods(List.of(
@@ -79,6 +82,7 @@ public class SecurityConfig {
 
         configuration.setAllowedHeaders(List.of("*"));
 
+        configuration.setExposedHeaders(List.of("Authorization"));
         configuration.setAllowCredentials(false);
 
         UrlBasedCorsConfigurationSource source =
