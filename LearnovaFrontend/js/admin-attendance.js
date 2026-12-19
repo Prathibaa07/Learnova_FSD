@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/api";
+const API_URL = "https://learnova-backend-yx0a.onrender.com/api";
 
 const token = sessionStorage.getItem("token");
 const role = sessionStorage.getItem("role");
